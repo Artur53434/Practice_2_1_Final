@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Application — DTO, интерфейсы сервисов и репозиториев, бизнес-сервисы,
+    валидаторы FluentValidation и явный маппинг в DTO.
+    Зависит только от Domain.
+  -->
+  <PropertyGroup>
+    <RootNamespace>Finance.Application</RootNamespace>
+    <AssemblyName>Finance.Application</AssemblyName>
+    <Description>Прикладной слой: сценарии использования, DTO, валидация, маппинг.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Finance.Domain\Finance.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Регистрация всех валидаторов сборки в DI; явная валидация вызывается в сервисах. -->
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.2.0" />
+  </ItemGroup>
+
+</Project>

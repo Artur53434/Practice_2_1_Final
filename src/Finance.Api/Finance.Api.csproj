@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!--
+    Api — слой представления: контроллеры, DI-композиция, глобальная обработка ошибок,
+    Swagger и CORS. Зависит от Application и Infrastructure.
+  -->
+  <PropertyGroup>
+    <RootNamespace>Finance.Api</RootNamespace>
+    <AssemblyName>Finance.Api</AssemblyName>
+    <Description>REST API сервиса учёта личных финансов и бюджетирования.</Description>
+    <UserSecretsId>finance-api-uchiot-lichnyh-finansov</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Finance.Application\Finance.Application.csproj" />
+    <ProjectReference Include="..\Finance.Infrastructure\Finance.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="11.0.1" />
+    <!-- Design нужен в стартовом проекте, чтобы `dotnet ef migrations` работал с API как startup. -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.15">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,62 @@
+# Служебные тексты задания
+*.txt
+README.md
+
+# Build results
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Ww]in32/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio / Rider / VS Code
+.vs/
+.idea/
+.vscode/
+*.DotSettings.user
+
+# Test results
+TestResults/
+[Tt]est[Rr]esult*/
+coverage*.json
+coverage*.xml
+*.coverage
+*.coveragexml
+
+# EF Core / SQLite database files
+*.db
+*.db-shm
+*.db-wal
+finance.db
+
+# Logs
+*.log
+logs/
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+!packages/build/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Secrets
+appsettings.*.local.json
+*.pfx
+
+# Клиент Vue.js
+client/node_modules/
+client/dist/
+client/.env*
+!client/.env.example
+client/*.local
+client/coverage/

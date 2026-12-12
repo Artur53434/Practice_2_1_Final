@@ -1,0 +1,453 @@
+{
+  "info": {
+    "name": "Finance API — учёт личных финансов",
+    "description": "Коллекция запросов к REST API учёта личных расходов и бюджетирования. Переменные categoryId, expenseItemId и transactionId заполняются автоматически при создании сущностей, поэтому папки можно проходить сверху вниз.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:63815" },
+    { "key": "categoryId", "value": "" },
+    { "key": "expenseItemId", "value": "" },
+    { "key": "transactionId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Категории",
+      "item": [
+        {
+          "name": "Список категорий",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/categories?includeInactive=true",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "categories"],
+              "query": [{ "key": "includeInactive", "value": "true" }]
+            }
+          }
+        },
+        {
+          "name": "Категория по id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/categories/{{categoryId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "categories", "{{categoryId}}"]
+            }
+          }
+        },
+        {
+          "name": "Создать категорию",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.collectionVariables.set('categoryId', body.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Продукты\",\n  \"monthlyBudget\": 25000.00,\n  \"isActive\": true\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/categories",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "categories"]
+            }
+          }
+        },
+        {
+          "name": "Изменить категорию",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Продукты и бытовая химия\",\n  \"monthlyBudget\": 30000.00,\n  \"isActive\": true\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/categories/{{categoryId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "categories", "{{categoryId}}"]
+            }
+          }
+        },
+        {
+          "name": "Удалить категорию",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/categories/{{categoryId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "categories", "{{categoryId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Статьи расходов",
+      "item": [
+        {
+          "name": "Список статей",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/expense-items?categoryId={{categoryId}}&includeInactive=true",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "expense-items"],
+              "query": [
+                { "key": "categoryId", "value": "{{categoryId}}" },
+                { "key": "includeInactive", "value": "true" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Статья по id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/expense-items/{{expenseItemId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "expense-items", "{{expenseItemId}}"]
+            }
+          }
+        },
+        {
+          "name": "Создать статью",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.collectionVariables.set('expenseItemId', body.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Молочные продукты\",\n  \"categoryId\": \"{{categoryId}}\",\n  \"isActive\": true\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/expense-items",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "expense-items"]
+            }
+          }
+        },
+        {
+          "name": "Изменить статью",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Молочные продукты и сыры\",\n  \"categoryId\": \"{{categoryId}}\",\n  \"isActive\": true\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/expense-items/{{expenseItemId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "expense-items", "{{expenseItemId}}"]
+            }
+          }
+        },
+        {
+          "name": "Деактивировать статью",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Молочные продукты и сыры\",\n  \"categoryId\": \"{{categoryId}}\",\n  \"isActive\": false\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/expense-items/{{expenseItemId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "expense-items", "{{expenseItemId}}"]
+            }
+          }
+        },
+        {
+          "name": "Удалить статью",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/expense-items/{{expenseItemId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "expense-items", "{{expenseItemId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Транзакции",
+      "item": [
+        {
+          "name": "Транзакции за месяц (пагинация)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/transactions?month=2026-12&page=1&pageSize=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "transactions"],
+              "query": [
+                { "key": "month", "value": "2026-12" },
+                { "key": "page", "value": "1" },
+                { "key": "pageSize", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Транзакции за день",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/transactions?date=2026-12-07",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "transactions"],
+              "query": [{ "key": "date", "value": "2026-12-07" }]
+            }
+          }
+        },
+        {
+          "name": "Транзакция по id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/transactions/{{transactionId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "transactions", "{{transactionId}}"]
+            }
+          }
+        },
+        {
+          "name": "Создать транзакцию",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.collectionVariables.set('transactionId', body.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2026-12-07\",\n  \"amount\": 1499.99,\n  \"comment\": \"Покупка в супермаркете\",\n  \"expenseItemId\": \"{{expenseItemId}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/transactions",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "transactions"]
+            }
+          }
+        },
+        {
+          "name": "Изменить транзакцию",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2026-12-07\",\n  \"amount\": 999.50,\n  \"comment\": \"Покупка со скидкой\",\n  \"expenseItemId\": \"{{expenseItemId}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/transactions/{{transactionId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "transactions", "{{transactionId}}"]
+            }
+          }
+        },
+        {
+          "name": "Удалить транзакцию",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/transactions/{{transactionId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "transactions", "{{transactionId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Аналитика",
+      "item": [
+        {
+          "name": "Итог дня и стикер",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/analytics/daily?date=2026-12-07",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "analytics", "daily"],
+              "query": [{ "key": "date", "value": "2026-12-07" }]
+            }
+          }
+        },
+        {
+          "name": "Итоги месяца по категориям",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/analytics/monthly?month=2026-12",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "analytics", "monthly"],
+              "query": [{ "key": "month", "value": "2026-12" }]
+            }
+          }
+        },
+        {
+          "name": "Разбивка дня по категориям",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/analytics/by-category?date=2026-12-07",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "analytics", "by-category"],
+              "query": [{ "key": "date", "value": "2026-12-07" }]
+            }
+          }
+        },
+        {
+          "name": "Траты по дням месяца",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/analytics/daily-series?month=2026-12",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "analytics", "daily-series"],
+              "query": [{ "key": "month", "value": "2026-12" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ошибки (400 / 404 / 409)",
+      "item": [
+        {
+          "name": "400 — пустое название категории",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"   \",\n  \"monthlyBudget\": -100.00,\n  \"isActive\": true\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/categories",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "categories"]
+            }
+          }
+        },
+        {
+          "name": "404 — категория не найдена",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/categories/00000000-0000-0000-0000-000000000001",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "categories", "00000000-0000-0000-0000-000000000001"]
+            }
+          }
+        },
+        {
+          "name": "409 — дубликат названия категории",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Продукты\",\n  \"monthlyBudget\": 1000.00,\n  \"isActive\": true\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/categories",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "categories"]
+            }
+          }
+        },
+        {
+          "name": "409 — превышение дневного лимита 1 000 000 ₽",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2026-12-07\",\n  \"amount\": 1000000.00,\n  \"comment\": \"Крупная покупка\",\n  \"expenseItemId\": \"{{expenseItemId}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/transactions",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "transactions"]
+            }
+          }
+        },
+        {
+          "name": "409 — удаление категории со статьями",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/categories/{{categoryId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "categories", "{{categoryId}}"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

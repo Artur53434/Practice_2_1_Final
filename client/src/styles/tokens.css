@@ -1,0 +1,85 @@
+/*
+ * Дизайн-токены приложения: единственный источник цветов, отступов и радиусов.
+ *
+ * Светлая тема — значения по умолчанию в :root.
+ * Тёмная тема — переопределение тех же переменных в :root[data-theme='dark'];
+ * имена переменных менять нельзя, на них завязаны все компоненты.
+ * Цвета стикеров дня соответствуют значениям enum DaySticker (Green/Yellow/Red).
+ */
+:root {
+  color-scheme: light;
+
+  --color-bg: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-border: #d9dde3;
+  --color-text: #1d2430;
+  --color-text-muted: #6b7684;
+  --color-primary: #2f6fed;
+  --color-primary-hover: #2457bf;
+  /** Цвет текста на залитых элементах (кнопка-основное действие). */
+  --color-on-primary: #ffffff;
+  --color-danger: #d64545;
+  --color-danger-hover: #b13636;
+  /** Фон блока с сообщением об ошибке. */
+  --color-danger-bg: #fdf3f3;
+  --color-warning: #b8860b;
+  --color-success: #2f9e44;
+  /** Затемнение под модальным окном. */
+  --color-overlay: rgba(29, 36, 48, 0.45);
+
+  /* Стикер дня — палитра должна совпадать с DaySticker: Green / Yellow / Red. */
+  --color-sticker-green-bg: #e6f6e9;
+  --color-sticker-green-fg: #1f7a33;
+  --color-sticker-yellow-bg: #fdf6da;
+  --color-sticker-yellow-fg: #8a6d00;
+  --color-sticker-red-bg: #fdeaea;
+  --color-sticker-red-fg: #a52626;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  --shadow-card: 0 1px 2px rgba(29, 36, 48, 0.08);
+  --shadow-modal: 0 10px 30px rgba(29, 36, 48, 0.25);
+
+  --font-family-base: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-size-base: 15px;
+  --line-height-base: 1.5;
+}
+
+:root[data-theme='dark'] {
+  /* color-scheme заставляет нативные контролы (input type=date, select, скроллбары) тоже стать тёмными. */
+  color-scheme: dark;
+
+  --color-bg: #14171c;
+  --color-surface: #1c2027;
+  --color-border: #2e343d;
+  --color-text: #e6e9ee;
+  --color-text-muted: #9aa4b2;
+  --color-primary: #6f9bff;
+  --color-primary-hover: #8fb2ff;
+  /* На светлой синей кнопке тёмный текст читается лучше, чем белый. */
+  --color-on-primary: #0b1220;
+  --color-danger: #ff7b7b;
+  --color-danger-hover: #ff9a9a;
+  --color-danger-bg: #2a1a1c;
+  --color-warning: #e0b64a;
+  --color-success: #63d08a;
+  --color-overlay: rgba(0, 0, 0, 0.6);
+
+  --color-sticker-green-bg: #16301f;
+  --color-sticker-green-fg: #7ee2a0;
+  --color-sticker-yellow-bg: #322a12;
+  --color-sticker-yellow-fg: #f2d675;
+  --color-sticker-red-bg: #35191b;
+  --color-sticker-red-fg: #ff9a9a;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-modal: 0 10px 30px rgba(0, 0, 0, 0.6);
+}

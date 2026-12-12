@@ -1,0 +1,29 @@
+<Project>
+
+  <!--
+    Общие настройки сборки для всех проектов решения.
+    Значения здесь применяются ко всем проектам, поэтому в конкретных .csproj
+    задаются только те свойства, которые действительно отличаются.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+
+    <!-- Nullable Reference Types включены во всех проектах (требование ТЗ, раздел 4). -->
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <!-- Код-стайл и анализаторы применяются при сборке, предупреждения считаются ошибками. -->
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+
+    <!-- Один публичный тип — один файл не проверить анализатором, но документация обязательна. -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+
+    <IsPackable>false</IsPackable>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+</Project>

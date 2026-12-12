@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Domain — ядро предметной области: сущности, константы бизнес-правил,
+    доменные исключения и перечисления. Проект не знает ни о EF Core, ни об ASP.NET Core,
+    поэтому здесь нет ни одной ссылки на пакеты этих технологий.
+  -->
+  <PropertyGroup>
+    <RootNamespace>Finance.Domain</RootNamespace>
+    <AssemblyName>Finance.Domain</AssemblyName>
+    <Description>Доменная модель учёта личных финансов и бюджетирования.</Description>
+  </PropertyGroup>
+
+</Project>

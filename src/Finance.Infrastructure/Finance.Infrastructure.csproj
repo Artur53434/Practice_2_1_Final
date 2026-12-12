@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Infrastructure — доступ к данным через EF Core: DbContext, конфигурации сущностей,
+    репозитории и миграции. Зависит от Application (и транзитивно от Domain).
+  -->
+  <PropertyGroup>
+    <RootNamespace>Finance.Infrastructure</RootNamespace>
+    <AssemblyName>Finance.Infrastructure</AssemblyName>
+    <Description>Слой доступа к данным: EF Core, конфигурации сущностей, репозитории, миграции.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Finance.Application\Finance.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.15" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.15">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+</Project>
